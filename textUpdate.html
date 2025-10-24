@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Update</title>
+</head>
+<body>
+    <h2> Hello, I am  </h2>
+    <h1 id="name">
+        No Name
+    </h1>
+    <input type="text" id="input-name" placeholder="My Name">
+    <button id="update-button">Update Name</button>
+</body>
+<script>
+    //set event listener 
+document.getElementById('update-button')
+.addEventListener('click' , 
+    function () {
+        const nameInput = document.getElementById('input-name')
+        const name = nameInput.value;
+        const nameH1 = document.getElementById('name')
+        nameH1.innerText = name
+    }
+)
+</script>
+</html>

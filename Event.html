@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comments</title>
+    <style>
+        section {
+            text-align: center;
+
+        }
+
+        h1 {
+            border: solid 2px red;
+            margin: 15px;
+            padding: 15px;
+        }
+
+        p {
+            background-color: aqua;
+            margin: 15px;
+            padding: 15px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <section>
+        <h1>Comments your opinions Here</h1>
+        <h2>No one ever became great by avoiding risk. Only the ordinary play it safe.</h2>
+        <div id="comments-container">
+            <p>Absolutely</p>
+        </div>
+        <div>
+            <textarea name="" id="comments-text-box" cols="60" rows="10"></textarea> <br>
+            <button id="add-comments-btn" style="width: 180px; height: 80px;" id="add-comments">Add Comments</button>
+        </div>
+
+    </section>
+</body>
+<script>
+
+  document.getElementById('add-comments-btn').addEventListener('click',
+        function () {
+            const commentsTextBox = document.getElementById('comments-text-box')
+            const commentsText = commentsTextBox.value;
+            const commentsContainer = document.getElementById('comments-container');
+            const commentsP = document.createElement('p');
+            commentsP.innerText = commentsText;
+            commentsContainer.appendChild(commentsP)
+
+        }
+    )
+
+</script>
+
+</html>
