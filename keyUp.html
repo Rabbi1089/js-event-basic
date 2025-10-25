@@ -6,7 +6,7 @@
     <title>Delete</title>
 </head>
 <body>
-    <h1>Delete my private info</h1>
+    <h1 id="private-info">My private info</h1>
 
     <input type="text" name="" id="text-input" placeholder="write Delete">
     <button id="btn-delete" disabled>Delete</button>
@@ -14,12 +14,15 @@
 
 <script>
     document.getElementById('text-input').addEventListener('keyup', 
-        function () {
-            const inputText = document.getElementById('text-input') 
-            const text = inputText.value;
+        function (event) {
+       
+            const text = event.target.value;
             const btnDelete = document.getElementById('btn-delete')
+            const privateInfo = document.getElementById('private-info')
             if (text === 'delete') {
                btnDelete.removeAttribute('disabled')
+               //remove other things
+               privateInfo.style.display = 'none'
             }else{
                 btnDelete.setAttribute('disabled' , true)
             }

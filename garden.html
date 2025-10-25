@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Garden</title>
+</head>
+
+<body>
+    <h1>Add your Flower</h1>
+    <ul id="flower-container">
+        <li>Flower 1</li>
+        <li>Flower 2</li>
+        <li>Flower 3</li>
+    </ul>
+    <input id="flower-input" type="text"> <button id="btn-input" disabled>Add</button>
+</body>
+<script>
+    document.getElementById('flower-input').addEventListener('keyup',
+        function (event) {
+            const flowerValue = event.target.value;
+            const btnInput = document.getElementById('btn-input')
+            if (flowerValue === 'rose' || flowerValue === "jui") {
+                btnInput.removeAttribute('disabled')
+            } else {
+                btnInput.setAttribute('disabled', true)
+            }
+        }
+    )
+    document.getElementById('btn-input').addEventListener('click',
+        function () {
+            console.log('button clicked');
+            const flowerContainer = document.getElementById('flower-container');
+            const newFlower = document.createElement('li');
+            const flowerInput = document.getElementById('flower-input');
+            const flowerValue = flowerInput.value;
+            newFlower.innerText = flowerValue
+            flowerContainer.appendChild(newFlower)
+        }
+    )
+
+
+    document.getElementById('flower-container').addEventListener('click', function (event) {
+        event.target.parentNode.removeChild(event.target)
+    })
+
+</script>
+
+</html>
